@@ -1,0 +1,429 @@
+{
+  "entities": {
+    "UserPublic": {
+      "title": "UserPublic",
+      "description": "Publicly visible display metadata for a signed-in agency portal user.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Private PII record for a signed-in user, accessible only by owner or admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "WorkspaceSetting": {
+      "title": "WorkspaceSetting",
+      "description": "Shared agency portal configuration including weekly summary auto-release schedule and seed state.",
+      "type": "object",
+      "properties": {
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "initialized": { "type": "boolean" },
+        "scheduleEnabled": { "type": "boolean" },
+        "scheduleDayOfWeek": { "type": "integer" },
+        "scheduleNextReleaseDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "scheduleLastReleasedAt": { "type": "string", "maxLength": 40 },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["agencyId", "visibility", "initialized", "scheduleEnabled", "scheduleDayOfWeek", "scheduleNextReleaseDate", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ReportingPeriod": {
+      "title": "ReportingPeriod",
+      "description": "Quarterly brokerage reporting cycle and volume target.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "label": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "rangeLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teamTargetVolume": { "type": "number" },
+        "isCurrent": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "label", "rangeLabel", "teamTargetVolume", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "Agent": {
+      "title": "Agent",
+      "description": "Property advisor or broker on the agency roster.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "ffcNumber": { "type": "string", "maxLength": 64 },
+        "commissionRatePct": { "type": "number" },
+        "agencySplitPct": { "type": "number" },
+        "periodTargetVolume": { "type": "number" },
+        "active": { "type": "boolean" },
+        "joinedAt": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "name", "role", "email", "phone", "commissionRatePct", "agencySplitPct", "periodTargetVolume", "active", "joinedAt", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "Property listing advertised by the agency with multi-photo references and market telemetry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "referenceCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "suburb": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "province": { "type": "string", "maxLength": 60 },
+        "erfNumber": { "type": "string", "maxLength": 80 },
+        "propertyType": { "type": "string", "enum": ["Residential", "Townhouse", "Commercial", "Estate", "Vacant Land"] },
+        "askingPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["Available", "Under Offer", "Sold (Pending)", "Sold", "Withdrawn", "Mandate Cancelled", "Mandate Withdrawn", "Off-Market"] },
+        "statusDates": { "type": "object", "description": "Optional YYYY-MM-DD lifecycle dates for soldDate, soldPendingDate, withdrawnDate, offMarketDate, mandateWithdrawnDate, and mandateCancelledDate." },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "daysOnMarket": { "type": "number" },
+        "inquiries": { "type": "number" },
+        "viewings": { "type": "number" },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "photos": { "type": "array" },
+        "description": { "type": "string", "maxLength": 2500 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "propertyProfile": { "type": "object" },
+        "listedDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "periodId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "referenceCode", "title", "address", "suburb", "propertyType", "askingPrice", "status", "agentId", "daysOnMarket", "inquiries", "viewings", "imageUrl", "listedDate", "periodId", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ListingMandate": {
+      "title": "ListingMandate",
+      "description": "Private staff-only mandate dates, agreement type, seller contacts, and co-listing agent assignments for a property listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "mandateSignedDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "mandateExpiryDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "source": { "type": "string", "maxLength": 60 },
+        "mandateAgreement": { "type": "string", "enum": ["Sole", "Open", "Dual", "Joint", "Exclusive"] },
+        "soleMandateStartDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "soleMandateEndDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "contacts": { "type": "array" },
+        "coListingAgentIds": { "type": "array" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "listingId", "agentId", "agencyId", "visibility", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ListingPhoto": {
+      "title": "ListingPhoto",
+      "description": "Compressed house photo uploaded by an agent for a property listing, stored independently to keep listing docs lightweight.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "dataUrl": { "type": "string", "minLength": 20, "maxLength": 650000 },
+        "uploadedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "mimeType", "dataUrl", "uploadedByUid", "createdAt"]
+    },
+    "ListingAttachment": {
+      "title": "ListingAttachment",
+      "description": "Private mandate or property document attached to a listing by an agent (staff only).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mimeType": {
+          "type": "string",
+          "enum": [
+            "application/pdf",
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "application/msword",
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "text/plain"
+          ]
+        },
+        "sizeBytes": { "type": "number" },
+        "dataUrl": { "type": "string", "minLength": 10, "maxLength": 650000 },
+        "uploadedAt": { "type": "string", "maxLength": 40 },
+        "uploadedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "listingId", "agentId", "name", "mimeType", "sizeBytes", "dataUrl", "uploadedAt", "uploadedByUid", "createdAt"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "Closed property sale transaction and commission payout record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "salePrice": { "type": "number" },
+        "commissionRatePct": { "type": "number" },
+        "agencySplitPct": { "type": "number" },
+        "grossCommission": { "type": "number" },
+        "agencyFee": { "type": "number" },
+        "agentPayout": { "type": "number" },
+        "saleDate": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "periodId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "daysToSell": { "type": "number" },
+        "payoutStatus": { "type": "string", "enum": ["Pending", "Approved", "Paid"] },
+        "payoutRef": { "type": "string", "maxLength": 80 },
+        "paidAt": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "listingId", "listingTitle", "agentId", "agentName", "salePrice", "commissionRatePct", "agencySplitPct", "grossCommission", "agencyFee", "agentPayout", "saleDate", "periodId", "daysToSell", "payoutStatus", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "MilestoneRule": {
+      "title": "MilestoneRule",
+      "description": "Automated brokerage milestone trigger rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "triggerType": { "type": "string", "enum": ["AGENT_VOLUME_TARGET", "AGENT_SALES_COUNT", "FAST_CLOSE", "TEAM_PERIOD_TARGET", "SINGLE_DEAL_THRESHOLD"] },
+        "threshold": { "type": "number" },
+        "incentiveNote": { "type": "string", "maxLength": 200 },
+        "enabled": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "title", "description", "triggerType", "threshold", "incentiveNote", "enabled", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "MilestoneNotification": {
+      "title": "MilestoneNotification",
+      "description": "Triggered automated milestone alert.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "ruleId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ruleTitle": { "type": "string", "minLength": 1, "maxLength": 150 },
+        "triggerType": { "type": "string", "enum": ["AGENT_VOLUME_TARGET", "AGENT_SALES_COUNT", "FAST_CLOSE", "TEAM_PERIOD_TARGET", "SINGLE_DEAL_THRESHOLD", "MANDATE_EXPIRY"] },
+        "periodId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "maxLength": 128 },
+        "agentName": { "type": "string", "maxLength": 120 },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "saleId": { "type": "string", "maxLength": 128 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "incentiveNote": { "type": "string", "maxLength": 200 },
+        "achievedAt": { "type": "string", "maxLength": 40 },
+        "read": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "ruleId", "ruleTitle", "triggerType", "periodId", "message", "incentiveNote", "achievedAt", "read", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "WeeklySummary": {
+      "title": "WeeklySummary",
+      "description": "Published weekly agent property performance summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "periodId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "weekEnding": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "weekLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "entries": { "type": "array" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "enum": ["manual", "scheduled"] },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "periodId", "agentId", "agentName", "weekEnding", "weekLabel", "entries", "publishedAt", "source", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "AgentContact": {
+      "title": "AgentContact",
+      "description": "Publicly visible contact details for a listing agent (excludes commissions, splits, targets, and passwords).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 180 },
+        "active": { "type": "boolean" },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "name", "role", "phone", "email", "active", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "ClientInquiry": {
+      "title": "ClientInquiry",
+      "description": "Private buyer inquiry submitted for a specific property listing and routed to the listing agent.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "listingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "listingRef": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "listingTitle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "agentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clientPhone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "clientEmail": { "type": "string", "maxLength": 180 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Closed"] },
+        "submittedAt": { "type": "string", "maxLength": 40 },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "listingId", "listingRef", "listingTitle", "agentId", "agentName", "clientName", "clientPhone", "message", "status", "submittedAt", "updatedByUid", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Scheduled agency viewing, valuation, handover, or reminder.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "agencyId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "date": { "type": "string", "maxLength": 20, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "time": { "type": "string", "maxLength": 10, "pattern": "^\\d{2}:\\d{2}$" },
+        "type": { "type": "string", "enum": ["Viewing", "Valuation", "Handover", "Reminder"] },
+        "listingId": { "type": "string", "maxLength": 128 },
+        "agentId": { "type": "string", "maxLength": 128 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "completed": { "type": "boolean" },
+        "eventCreatedAt": { "type": "string", "maxLength": 40 },
+        "updatedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "agencyId", "visibility", "title", "date", "time", "type", "completed", "eventCreatedAt", "updatedByUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublic" },
+      "description": "Public profile record for a signed-in agency portal user."
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Private PII record for a signed-in user (owner or admin only)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WorkspaceSetting" },
+      "description": "Shared brokerage workspace configuration and schedule."
+    },
+    "/periods/{periodId}": {
+      "schema": { "$ref": "#/entities/ReportingPeriod" },
+      "description": "Private quarterly reporting periods and revenue targets (staff only)."
+    },
+    "/agents/{agentId}": {
+      "schema": { "$ref": "#/entities/Agent" },
+      "description": "Private agency advisors roster with commission splits and targets (staff only)."
+    },
+    "/agent_contacts/{agentId}": {
+      "schema": { "$ref": "#/entities/AgentContact" },
+      "description": "Public listing agent contact cards shown to home buyers."
+    },
+    "/listings/{listingId}": {
+      "schema": { "$ref": "#/entities/Listing" },
+      "description": "Publicly browsable property listings."
+    },
+    "/listing_photos/{photoId}": {
+      "schema": { "$ref": "#/entities/ListingPhoto" },
+      "description": "Uploaded compressed house pictures referenced by listings."
+    },
+    "/listing_attachments/{attachmentId}": {
+      "schema": { "$ref": "#/entities/ListingAttachment" },
+      "description": "Private listing mandate attachments uploaded by agents (staff only)."
+    },
+    "/listing_mandates/{listingId}": {
+      "schema": { "$ref": "#/entities/ListingMandate" },
+      "description": "Private seller contacts and mandate details per listing (staff only)."
+    },
+    "/client_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ClientInquiry" },
+      "description": "Private buyer inquiries routed to specific listing agents (staff only)."
+    },
+    "/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/Sale" },
+      "description": "Private closed sales and commission payout ledger (staff only)."
+    },
+    "/milestone_rules/{ruleId}": {
+      "schema": { "$ref": "#/entities/MilestoneRule" },
+      "description": "Private automated milestone rules (staff only)."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/MilestoneNotification" },
+      "description": "Private triggered milestone notifications (staff only)."
+    },
+    "/weekly_summaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/WeeklySummary" },
+      "description": "Private published weekly property performance summaries (staff only)."
+    },
+    "/calendar_events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Private agency calendar events and viewings (staff only)."
+    }
+  }
+}

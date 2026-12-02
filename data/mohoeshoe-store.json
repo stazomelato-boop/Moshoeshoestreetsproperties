@@ -1,0 +1,2341 @@
+{
+  "periods": [
+    {
+      "id": "2026-Q4",
+      "label": "Q4 2026",
+      "rangeLabel": "Oct – Dec 2026",
+      "teamTargetVolume": 18500000,
+      "isCurrent": true
+    },
+    {
+      "id": "2026-Q3",
+      "label": "Q3 2026",
+      "rangeLabel": "Jul – Sep 2026",
+      "teamTargetVolume": 16000000
+    },
+    {
+      "id": "2026-Q2",
+      "label": "Q2 2026",
+      "rangeLabel": "Apr – Jun 2026",
+      "teamTargetVolume": 14500000
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-01",
+      "name": "Tom Melato",
+      "role": "Principal Broker",
+      "email": "",
+      "phone": "081 559 6580",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-02",
+      "name": "Grace Melato",
+      "role": "Senior Property Advisor",
+      "email": "",
+      "phone": "081 543 8562",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-03",
+      "name": "Samuel Mohlala",
+      "role": "Commercial & Estate Specialist",
+      "email": "",
+      "phone": "071 574 1245",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-04",
+      "name": "Thandeka Mkhwanazi",
+      "role": "Admin",
+      "email": "",
+      "phone": "073 896 4310",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-05",
+      "name": "Mpho Mphapang",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "066 542 5512",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-06",
+      "name": "Khahliso Makhetha",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "060 267 6536",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-08",
+      "name": "Ladybird Tshabalala",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "073 967 3202",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-09",
+      "name": "Mofumahadi Thuntsa",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "073 155 6444",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-10",
+      "name": "Lerato Tsosane",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "060 655 9604",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-11",
+      "name": "Khensani Hlahane",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "081 756 4497",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-12",
+      "name": "Ntokozo Khumalo",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "072 598 9540",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-13",
+      "name": "Sipho Rapopo",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "064 192 3578",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-14",
+      "name": "Wilheminah Nhlapo",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "066 367 7290",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-15",
+      "name": "Vanessa Moloi",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "078 686 7143",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-16",
+      "name": "Dimakatso Mohlobohi",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "070 358 2928",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-17",
+      "name": "Lesego Maluleka",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "063 169 8041",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-18",
+      "name": "Nomfundo Dhlamini",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "062 274 2889",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-19",
+      "name": "Puseleto Tsoeu",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "076 514 3434",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-20",
+      "name": "Karabelo Nhlapho",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "081 440 6426",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-21",
+      "name": "Lerato Leotlela",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "066 319 8180",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-22",
+      "name": "Betty Mathapelo Kantjashe",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "083 542 4613",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-23",
+      "name": "Moroesi Moropoli",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "084 614 7356",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-24",
+      "name": "Kgomotso Mbokotwane",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "071 454 5900",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-25",
+      "name": "Morwadi Amelia Ramagaga",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "064 604 5341",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-26",
+      "name": "Portia Mofokeng",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "067 056 6828",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-27",
+      "name": "Tebogo Melato",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "081 541 8533",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-18"
+    },
+    {
+      "id": "agent-28",
+      "name": "Thando Melato",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "067 899 7849",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-23"
+    },
+    {
+      "id": "agent-29",
+      "name": "Vangile Twala",
+      "role": "Property Advisor",
+      "email": "",
+      "phone": "",
+      "commissionRatePct": 0,
+      "agencySplitPct": 0,
+      "periodTargetVolume": 0,
+      "active": true,
+      "joinedAt": "2026-11-30"
+    }
+  ],
+  "listings": [
+    {
+      "id": "list-121",
+      "referenceCode": "MSP-421",
+      "title": "3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik",
+      "address": "Driezik",
+      "suburb": "Driezik",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 495000,
+      "status": "Available",
+      "agentId": "agent-03",
+      "daysOnMarket": 10,
+      "inquiries": 1,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/driezik_samuel_house.jpg",
+      "description": "House for sale in Driezik featuring 3 bedrooms, bathroom, lounge, fitted kitchen with breakfast counter, garage for 2 cars, 2 outside rooms, and 2 outside toilets on a walled stand. Selling Price: R 495 000.",
+      "attachmentUrl": "/assets/aistudio/Samuel_Mhlala__261120_114931_ea8ebfc4.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/driezik_samuel_house.jpg"
+      ],
+      "propertyProfile": {
+        "mandateType": "Sale",
+        "branch": "Sebokeng",
+        "propertySubType": "House",
+        "ownershipType": "Full & Free Title",
+        "country": "South Africa"
+      }
+    },
+    {
+      "id": "list-120",
+      "referenceCode": "MSP-420",
+      "title": "Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre)",
+      "address": "Miami Sands",
+      "suburb": "Miami Sands",
+      "province": "Gauteng",
+      "propertyType": "Vacant Land",
+      "askingPrice": 295000,
+      "status": "Available",
+      "agentId": "agent-13",
+      "daysOnMarket": 10,
+      "inquiries": 1,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/miami_sands_sipho_stand.jpg",
+      "description": "Vacant stand in sought-after Miami Sands conveniently located near the upcoming shopping centre for easy access to future retail and lifestyle amenities. Ideal for homeowners or investors. Price: R 295 000.",
+      "attachmentUrl": "/assets/aistudio/Sipho_Rapopo_261120_111805_b6f91cd1.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/miami_sands_sipho_stand.jpg"
+      ],
+      "propertyProfile": {
+        "mandateType": "Sale",
+        "branch": "Sebokeng",
+        "propertySubType": "House",
+        "ownershipType": "Full & Free Title",
+        "country": "South Africa"
+      },
+      "mandateDetails": {
+        "mandateSignedDate": "2026-11-24",
+        "mandateExpiryDate": "2027-05-24",
+        "mandateAgreement": "Sole",
+        "soleMandateStartDate": "2026-11-24",
+        "soleMandateEndDate": "2027-05-24"
+      }
+    },
+    {
+      "id": "list-119",
+      "referenceCode": "MSP-419",
+      "title": "4-Bedroom Family Home with Walk-In & Double Garage – Ironside",
+      "address": "Ironside",
+      "suburb": "Ironside",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 880000,
+      "status": "Available",
+      "agentId": "agent-01",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/ironside_tom_house.jpg",
+      "description": "Face-brick house for sale in Ironside featuring 4 bedrooms, walk-in closet, lounge, dining room, fitted kitchen, 2 bathrooms, double garage, and spacious yard. Selling Price: R 880 000.",
+      "attachmentUrl": "/assets/aistudio/Tom_Melato__261120_111904_e96ee2a6.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/ironside_tom_house.jpg"
+      ]
+    },
+    {
+      "id": "list-118",
+      "referenceCode": "MSP-418",
+      "title": "3-Bedroom Home with Main En-Suite & 2 Garages – Zone 10 Ext 3",
+      "address": "Zone 10 Ext 3, Sebokeng",
+      "suburb": "Zone 10 Ext 3",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 880000,
+      "status": "Available",
+      "agentId": "agent-27",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/zone10_ext3_tebogo.jpg",
+      "description": "Zone 10 Ext 3 family home featuring 3 bedrooms (main en-suite), lounge, dining room, fitted kitchen, bathroom, two separate garages, and fully paved yard. Selling Price: R 880 000.",
+      "attachmentUrl": "/assets/aistudio/Tebogo_Melato__261120_112632_ae2c9255.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/zone10_ext3_tebogo.jpg"
+      ]
+    },
+    {
+      "id": "list-117",
+      "referenceCode": "MSP-417",
+      "title": "2-Bedroom House with Veranda & Garage – Lakeside Ext 1 (ka Market)",
+      "address": "Lakeside Ext 1 (ka Market)",
+      "suburb": "Lakeside Ext 1",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 530000,
+      "status": "Available",
+      "agentId": "agent-18",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/lakeside_ext1_nomfundo.jpg",
+      "description": "House for sale at Lakeside Ext 1 (ka Market). Kitchen with BIC, bathroom, lounge, 2 spacious bedrooms, veranda, garage, yard with ample parking space, walled and gated to perfection. Selling Price: R 530 000.",
+      "attachmentUrl": "/assets/aistudio/Nomfundo_Dlamini__261120_112741_830a15c9.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/lakeside_ext1_nomfundo.jpg"
+      ]
+    },
+    {
+      "id": "list-116",
+      "referenceCode": "MSP-416",
+      "title": "2-Bedroom House with Garage & Very Big Yard – Beverly Hills Phase 3",
+      "address": "Beverly Hills Phase 3 (Same Street as Fire Station)",
+      "suburb": "Beverly Hills Phase 3",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 480000,
+      "status": "Available",
+      "agentId": "agent-15",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/beverly_hills_p3_vanessa.jpg",
+      "description": "House for sale in Beverly Hills Phase 3 on the same street as the fire station. Features 2 bedrooms, kitchen, lounge, bathroom and toilet, single garage, and a very big walled yard with steel gate. Selling Price: R 480 000.",
+      "attachmentUrl": "/assets/aistudio/Vanessa_Moloi_261120_113301_d920e2aa.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/beverly_hills_p3_vanessa.jpg"
+      ]
+    },
+    {
+      "id": "list-115",
+      "referenceCode": "MSP-415",
+      "title": "2-Bedroom House with Big Yard – Beverly Hills Phase 2",
+      "address": "Beverly Hills Phase 2, Near Evaton Mall Fourway Stop",
+      "suburb": "Beverly Hills Phase 2",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 430000,
+      "status": "Available",
+      "agentId": "agent-15",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/beverly_hills_p2_vanessa.jpg",
+      "description": "House for sale in Beverly Hills Phase 2 near Evaton Mall fourway stop. 2 bedrooms, fitted kitchen, lounge, toilet and bathroom, wooden garden shed, and big walled yard. Selling Price: R 430 000.",
+      "attachmentUrl": "/assets/aistudio/Vanessa_Moloi_261120_113128_b1d40729.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/beverly_hills_p2_vanessa.jpg"
+      ]
+    },
+    {
+      "id": "list-114",
+      "referenceCode": "MSP-414",
+      "title": "Mkhelele Ext 7 House for Sale",
+      "address": "Mkhelele Ext 7",
+      "suburb": "Mkhelele Ext 7",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 235000,
+      "status": "Available",
+      "agentId": "agent-01",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/mkhelele_ext7_tom.jpg",
+      "description": "Property for sale in Mkhelele Ext 7 featuring covered front porch, burglar-barred windows, bedrooms, indoor bathroom/toilet, tiled kitchen with built-in oven, hob & extractor, lounge, and walled yard with security gates. Selling Price: R 235 000.",
+      "attachmentUrl": "/assets/aistudio/Tom_Melato_261119_191940_b0d13f6b.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/mkhelele_ext7_tom.jpg"
+      ]
+    },
+    {
+      "id": "list-113",
+      "referenceCode": "MSP-413",
+      "title": "2-Bedroom House for Sale – Sebokeng Zone 12",
+      "address": "Sebokeng Zone 12",
+      "suburb": "Sebokeng Zone 12",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 440000,
+      "status": "Available",
+      "agentId": "agent-03",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/sebokeng_zone12_samuel.jpg",
+      "description": "House for sale in Sebokeng Zone 12 featuring 2 bedrooms, bathroom, lounge, and fitted wooden kitchen with built-in oven and hob, set on a walled yard. Selling Price: R 440 000.",
+      "attachmentUrl": "/assets/aistudio/Samuel_Mhlala__261119_192200_3e29621d.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/sebokeng_zone12_samuel.jpg"
+      ]
+    },
+    {
+      "id": "list-112",
+      "referenceCode": "MSP-412",
+      "title": "Boitumelo RDP – 1-Bedroom Home with Single Garage & Spacious Yard",
+      "address": "Main Road, Boitumelo",
+      "suburb": "Boitumelo",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 350000,
+      "status": "Available",
+      "agentId": "agent-05",
+      "daysOnMarket": 10,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/boitumelo_rdp_mpho.jpg",
+      "description": "Boitumelo RDP on main road near Mandela Square. One bedroom, open-plan kitchen and lounge, bathroom, single garage, spacious paved yard with outdoor brick braai, and secure gate. Selling Price: R 350 000.",
+      "attachmentUrl": "/assets/aistudio/Mpho_Mpapeng__261119_192454_e3c79b5a.pdf",
+      "createdAt": "2026-11-20",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/boitumelo_rdp_mpho.jpg"
+      ]
+    },
+    {
+      "id": "list-111",
+      "referenceCode": "MSP-411",
+      "title": "Boitumelo Home for Sale – Nicely Divided Inside",
+      "address": "Boitumelo, Sebokeng",
+      "suburb": "Boitumelo",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 230000,
+      "status": "Available",
+      "agentId": "agent-02",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/boitumelo_grace_house.jpg",
+      "description": "Boitumelo property for sale, nicely divided inside with tiled interior rooms, indoor toilet and basin, concrete driveway slab, and fenced yard. Selling Price: R 230 000.",
+      "attachmentUrl": "/assets/aistudio/Grace_Melato_261119_191754_1d282a51.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/boitumelo_grace_house.jpg"
+      ]
+    },
+    {
+      "id": "list-110",
+      "referenceCode": "MSP-410",
+      "title": "2-Bedroom Property with Garage & 2 Outside Toilets – Zone 24",
+      "address": "Zone 24, Sebokeng",
+      "suburb": "Zone 24",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 350000,
+      "status": "Available",
+      "agentId": "agent-18",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/zone24_sebokeng_house.jpg",
+      "description": "Spacious kitchen, 2 bedrooms, bathroom, separate toilet, garage, and 2 outside toilets. Conveniently located not far from Golden Highway and Sebokeng Convenience Center. Selling Price: R 350 000.",
+      "attachmentUrl": "/assets/aistudio/Nomfundo_Dhlamini_261119_191300_f11b4acd.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/zone24_sebokeng_house.jpg"
+      ]
+    },
+    {
+      "id": "list-109",
+      "referenceCode": "MSP-409",
+      "title": "3-Bedroom House with Carport & Surveillance – Zone 10 Ext 3",
+      "address": "Zone 10 Ext 3, Sebokeng",
+      "suburb": "Zone 10 Ext 3",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 950000,
+      "status": "Available",
+      "agentId": "agent-24",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/zone10_ext3_house.jpg",
+      "description": "3 bedrooms, separate toilet and bathroom, fitted kitchen, lounge, dining room, carport, outside storage room, and surveillance cameras. Paved driveway with secure sliding gate. Selling Price: R 950 000.",
+      "attachmentUrl": "/assets/aistudio/kgomotso__261119_191727_7192c078.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/zone10_ext3_house.jpg"
+      ]
+    },
+    {
+      "id": "list-108",
+      "referenceCode": "MSP-408",
+      "title": "Boitumelo House for Sale – Nicely Divided Inside",
+      "address": "Boitumelo, Sebokeng",
+      "suburb": "Boitumelo",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 230000,
+      "status": "Available",
+      "agentId": "agent-24",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/boitumelo_kgomotso_house.jpg",
+      "description": "Boitumelo property for sale, nicely divided inside. Double-storey residence featuring modern fitted kitchen, lounge, bedrooms, bathroom, perimeter wall with sliding gate, and outdoor brick braai. Selling Price: R 230 000.",
+      "attachmentUrl": "/assets/aistudio/Kgomotso__261119_191414_b6ca2f91.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/boitumelo_kgomotso_house.jpg"
+      ]
+    },
+    {
+      "id": "list-107",
+      "referenceCode": "MSP-407",
+      "title": "Vacant Land for Sale – Meyerton, Kliprivier (1100 Hectares)",
+      "address": "Kliprivier, Meyerton",
+      "suburb": "Meyerton, Kliprivier",
+      "province": "Gauteng",
+      "propertyType": "Vacant Land",
+      "askingPrice": 350000,
+      "status": "Available",
+      "agentId": "agent-17",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/meyerton_kliprivier_land.jpg",
+      "description": "Size: 1100 Hectares · R 350 000 Negotiable. Vacant land ideal for farming & agriculture, township/property development, game farm/lodge, or investment. Close to main roads, Meyerton Mall, clinic, and schools.",
+      "attachmentUrl": "/assets/aistudio/Notes_261119_164806_386b2f32.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/meyerton_kliprivier_land.jpg"
+      ]
+    },
+    {
+      "id": "list-103",
+      "referenceCode": "MSP-403",
+      "title": "2-Bedroom House + 3 Outside Rooms – Driziek 5",
+      "address": "Driziek 5",
+      "suburb": "Driziek 5",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 395000,
+      "status": "Available",
+      "agentId": "agent-26",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/driziek_5_house.jpg",
+      "description": "2-bedroom house plus 3 outside rooms, lounge, fitted kitchen, and bathroom in Driziek 5.",
+      "attachmentUrl": "/assets/aistudio/Notes_261119_163650_e3c9c4de.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/driziek_5_house.jpg"
+      ]
+    },
+    {
+      "id": "list-101",
+      "referenceCode": "MSP-401",
+      "title": "3-Bedroom Family Home with Study & Double Garage – Evaton West Ext 2",
+      "address": "Evaton West Ext 2",
+      "suburb": "Evaton West Ext 2",
+      "province": "Gauteng",
+      "propertyType": "Residential",
+      "askingPrice": 590000,
+      "status": "Available",
+      "agentId": "agent-17",
+      "daysOnMarket": 11,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/evaton_west_ext2_house.jpg",
+      "description": "3 bedrooms (main with en-suite), guest & family bathroom, study room, open-plan kitchen, dining & sitting room, and double garage. Close to Evaton Mall, schools, creches, taxi rank, clinic, and tarred roads.",
+      "attachmentUrl": "/assets/aistudio/Notes_261119_165716_3efec96b.pdf",
+      "createdAt": "2026-11-19",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/evaton_west_ext2_house.jpg"
+      ]
+    },
+    {
+      "id": "list-102",
+      "referenceCode": "MSP-402",
+      "title": "Land for Sale – Miami Sands (270 m²)",
+      "address": "Miami Sands",
+      "suburb": "Miami Sands",
+      "province": "Gauteng",
+      "propertyType": "Vacant Land",
+      "askingPrice": 360000,
+      "status": "Available",
+      "agentId": "agent-18",
+      "daysOnMarket": 12,
+      "inquiries": 0,
+      "viewings": 0,
+      "imageUrl": "/assets/listings/miami_sands_270_stand.jpg",
+      "description": "Stand Size: 270 m². Your opportunity to own a piece of land and build the home of your dreams.",
+      "attachmentUrl": "/assets/aistudio/Notes_261118_230903_80bded24.pdf",
+      "createdAt": "2026-11-18",
+      "periodId": "2026-Q4",
+      "photos": [
+        "/assets/listings/miami_sands_270_stand.jpg"
+      ]
+    }
+  ],
+  "sales": [],
+  "milestoneRules": [
+    {
+      "id": "rule-agent-quota",
+      "title": "100% Period Revenue Quota",
+      "description": "Triggered automatically when an agent hits 100% of their assigned reporting period sales volume target.",
+      "triggerType": "AGENT_VOLUME_TARGET",
+      "threshold": 100,
+      "incentiveNote": "Quarter quota milestone achieved",
+      "enabled": true
+    },
+    {
+      "id": "rule-fast-close",
+      "title": "Rapid Close (< 21 Days on Market)",
+      "description": "Triggered when a listed property moves to Sold within 21 days or fewer from listing date.",
+      "triggerType": "FAST_CLOSE",
+      "threshold": 21,
+      "incentiveNote": "Fast-close velocity milestone achieved",
+      "enabled": true
+    },
+    {
+      "id": "rule-premier-deal",
+      "title": "Premier Transaction (R 4.5M+)",
+      "description": "Triggered when a single closed property sale reaches or exceeds R 4,500,000.",
+      "triggerType": "SINGLE_DEAL_THRESHOLD",
+      "threshold": 4500000,
+      "incentiveNote": "Premier transaction milestone achieved",
+      "enabled": true
+    },
+    {
+      "id": "rule-three-deals",
+      "title": "3+ Closed Deals in Period",
+      "description": "Triggered when an individual agent closes 3 or more sales in a single reporting period.",
+      "triggerType": "AGENT_SALES_COUNT",
+      "threshold": 3,
+      "incentiveNote": "Multi-deal consistency milestone achieved",
+      "enabled": true
+    },
+    {
+      "id": "rule-team-target",
+      "title": "Team Reporting Period Target",
+      "description": "Triggered when total Mohoeshoe Street Properties closed sales hit 100% of the period goal.",
+      "triggerType": "TEAM_PERIOD_TARGET",
+      "threshold": 100,
+      "incentiveNote": "Team period target milestone achieved",
+      "enabled": true
+    }
+  ],
+  "notifications": [],
+  "weeklySummaries": [
+    {
+      "id": "ws-1796025105701-agent-01-5hl4",
+      "periodId": "2026-Q4",
+      "agentId": "agent-01",
+      "agentName": "Tom Melato",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-119",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        },
+        {
+          "listingId": "list-114",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-02-nj7f",
+      "periodId": "2026-Q4",
+      "agentId": "agent-02",
+      "agentName": "Grace Melato",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-111",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-03-ro2o",
+      "periodId": "2026-Q4",
+      "agentId": "agent-03",
+      "agentName": "Samuel Mohlala",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-121",
+          "inquiries": 1,
+          "viewings": 0,
+          "daysOnMarket": 10
+        },
+        {
+          "listingId": "list-113",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-05-ajs3",
+      "periodId": "2026-Q4",
+      "agentId": "agent-05",
+      "agentName": "Mpho Mphapang",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-112",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-13-fl3e",
+      "periodId": "2026-Q4",
+      "agentId": "agent-13",
+      "agentName": "Sipho Rapopo",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-120",
+          "inquiries": 1,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-15-lkas",
+      "periodId": "2026-Q4",
+      "agentId": "agent-15",
+      "agentName": "Vanessa Moloi",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-116",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        },
+        {
+          "listingId": "list-115",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-17-7rjr",
+      "periodId": "2026-Q4",
+      "agentId": "agent-17",
+      "agentName": "Lesego Maluleka",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-107",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        },
+        {
+          "listingId": "list-101",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-18-yzvg",
+      "periodId": "2026-Q4",
+      "agentId": "agent-18",
+      "agentName": "Nomfundo Dhlamini",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-117",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        },
+        {
+          "listingId": "list-110",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        },
+        {
+          "listingId": "list-102",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 12
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-24-zz37",
+      "periodId": "2026-Q4",
+      "agentId": "agent-24",
+      "agentName": "Kgomotso Mbokotwane",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-109",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        },
+        {
+          "listingId": "list-108",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-26-m95b",
+      "periodId": "2026-Q4",
+      "agentId": "agent-26",
+      "agentName": "Portia Mofokeng",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-103",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 11
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1796025105702-agent-27-h21s",
+      "periodId": "2026-Q4",
+      "agentId": "agent-27",
+      "agentName": "Tebogo Melato",
+      "weekEnding": "2026-11-27",
+      "weekLabel": "Week ending 27 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-118",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 10
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-30T07:51:45.701Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1795165460463-agent-02-oa3f",
+      "periodId": "2026-Q4",
+      "agentId": "agent-02",
+      "agentName": "Grace Melato",
+      "weekEnding": "2026-11-20",
+      "weekLabel": "Week ending 20 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-111",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-20T09:04:20.463Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1795165460463-agent-17-6qt2",
+      "periodId": "2026-Q4",
+      "agentId": "agent-17",
+      "agentName": "Lesego Maluleka",
+      "weekEnding": "2026-11-20",
+      "weekLabel": "Week ending 20 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-107",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        },
+        {
+          "listingId": "list-101",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-20T09:04:20.463Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1795165460463-agent-18-z0zw",
+      "periodId": "2026-Q4",
+      "agentId": "agent-18",
+      "agentName": "Nomfundo Dhlamini",
+      "weekEnding": "2026-11-20",
+      "weekLabel": "Week ending 20 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-110",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        },
+        {
+          "listingId": "list-102",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 2
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-20T09:04:20.463Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1795165460463-agent-24-nzer",
+      "periodId": "2026-Q4",
+      "agentId": "agent-24",
+      "agentName": "Kgomotso Mbokotwane",
+      "weekEnding": "2026-11-20",
+      "weekLabel": "Week ending 20 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-108",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        },
+        {
+          "listingId": "list-109",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-20T09:04:20.463Z",
+      "source": "scheduled"
+    },
+    {
+      "id": "ws-1795165460463-agent-26-9m7m",
+      "periodId": "2026-Q4",
+      "agentId": "agent-26",
+      "agentName": "Portia Mofokeng",
+      "weekEnding": "2026-11-20",
+      "weekLabel": "Week ending 20 Nov 2026",
+      "entries": [
+        {
+          "listingId": "list-103",
+          "inquiries": 0,
+          "viewings": 0,
+          "daysOnMarket": 1
+        }
+      ],
+      "notes": "Automated weekly agent summary release",
+      "publishedAt": "2026-11-20T09:04:20.463Z",
+      "source": "scheduled"
+    }
+  ],
+  "weeklySummarySchedule": {
+    "enabled": true,
+    "dayOfWeek": 5,
+    "nextReleaseDate": "2026-12-04",
+    "lastReleasedAt": "2026-11-30T07:51:45.698Z"
+  },
+  "calendarEvents": [],
+  "clientInquiries": [],
+  "activityLogs": [
+    {
+      "id": "act-1796025107873-xs4yh",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-30T07:51:47.873Z"
+    },
+    {
+      "id": "act-1796025105672-v7swu",
+      "actorAgentId": "agent-29",
+      "actorName": "Vangile Twala",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-29",
+      "createdAt": "2026-11-30T07:51:45.673Z"
+    },
+    {
+      "id": "act-1795530571652-gssrp",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "listing_updated",
+      "summary": "Updated MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "Mandate renewed (new expiry: 24 May 2027)",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:29:31.652Z"
+    },
+    {
+      "id": "act-1795530566867-dtsm3",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "listing_updated",
+      "summary": "Updated MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "Mandate expiry updated to 20 Nov 2026",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:29:26.867Z"
+    },
+    {
+      "id": "act-1795530566411-6eku1",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:29:26.412Z"
+    },
+    {
+      "id": "act-1795530503478-3hch0",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:28:23.478Z"
+    },
+    {
+      "id": "act-1795530479679-rrkkx",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T14:27:59.679Z"
+    },
+    {
+      "id": "act-1795530424447-57tc0",
+      "actorAgentId": "agent-27",
+      "actorName": "Tebogo Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-27",
+      "createdAt": "2026-11-24T14:27:04.447Z"
+    },
+    {
+      "id": "act-1795530404736-r66zh",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:26:44.736Z"
+    },
+    {
+      "id": "act-1795530391398-ot12c",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "Mandate renewed (new expiry: 24 Feb 2027)",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:26:31.398Z"
+    },
+    {
+      "id": "act-1795530350259-f2mov",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "listing_updated",
+      "summary": "Saved MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "No field values changed",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:25:50.259Z"
+    },
+    {
+      "id": "act-1795530349787-2255y",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:25:49.787Z"
+    },
+    {
+      "id": "act-1795530286039-2wvjz",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "listing_updated",
+      "summary": "Updated MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "Mandate renewed (new expiry: 20 Nov 2026)",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:24:46.039Z"
+    },
+    {
+      "id": "act-1795530285504-wop4f",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-24T14:24:45.504Z"
+    },
+    {
+      "id": "act-1795529923701-xwcf2",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T14:18:43.701Z"
+    },
+    {
+      "id": "act-1795529770102-uugg3",
+      "actorAgentId": "agent-27",
+      "actorName": "Tebogo Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-27",
+      "createdAt": "2026-11-24T14:16:10.102Z"
+    },
+    {
+      "id": "act-1795528742138-iswor",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Date Withdrawn cleared, Mandate Cancelled Date cleared",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:59:02.138Z"
+    },
+    {
+      "id": "act-1795528740904-1xex5",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:59:00.904Z"
+    },
+    {
+      "id": "act-1795528640483-359c5",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Status changed from Withdrawn to Available",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:57:20.483Z"
+    },
+    {
+      "id": "act-1795528635790-o9n7i",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:57:15.790Z"
+    },
+    {
+      "id": "act-1795528571561-9u157",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Status changed from Mandate Cancelled to Withdrawn (Date Withdrawn: 20 Nov 2026)",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:56:11.561Z"
+    },
+    {
+      "id": "act-1795528571080-mb97y",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Status changed from Available to Mandate Cancelled (Mandate Cancelled Date: 18 Nov 2026)",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:56:11.080Z"
+    },
+    {
+      "id": "act-1795528566630-ax1nv",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:56:06.630Z"
+    },
+    {
+      "id": "act-1795527685986-d1p2a",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Status changed from Sold (Pending) to Available",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:41:25.986Z"
+    },
+    {
+      "id": "act-1795527684853-nbfac",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-421 (3-Bedroom House + 2 Outside Rooms & Double Garage – Driezik)",
+      "details": "Status changed from Available to Sold (Pending)",
+      "targetListingId": "list-121",
+      "targetListingRef": "MSP-421",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-24T13:41:24.853Z"
+    },
+    {
+      "id": "act-1795527679726-d86c1",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:41:19.726Z"
+    },
+    {
+      "id": "act-1795527646290-vz6fj",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:40:46.290Z"
+    },
+    {
+      "id": "act-1795527555602-snwhv",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:39:15.602Z"
+    },
+    {
+      "id": "act-1795527479086-1wymm",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-24T13:37:59.086Z"
+    },
+    {
+      "id": "act-1795527146352-7nbko",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T13:32:26.352Z"
+    },
+    {
+      "id": "act-1795526711157-zq4w2",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T13:25:11.157Z"
+    },
+    {
+      "id": "act-1795525542765-m2l64",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — Mandate Verification Home",
+      "details": "Evaton West · R 620 000",
+      "targetListingId": "list-1795525541202",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T13:05:42.765Z"
+    },
+    {
+      "id": "act-1795525541207-mfbw2",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — Mandate Verification Home",
+      "details": "Evaton West · Residential · R 620 000 · Available",
+      "targetListingId": "list-1795525541202",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T13:05:41.207Z"
+    },
+    {
+      "id": "act-1795525537963-c61g0",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T13:05:37.963Z"
+    },
+    {
+      "id": "act-1795524778030-zsq2y",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — Spacious 3 Bed Solar Family Home in Evaton West",
+      "details": "Evaton West · R 950 000",
+      "targetListingId": "list-1795524398173",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:58.030Z"
+    },
+    {
+      "id": "act-1795524778015-4dfg5",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:58.015Z"
+    },
+    {
+      "id": "act-1795524767024-3csqd",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:47.024Z"
+    },
+    {
+      "id": "act-1795524752035-4pzr7",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:32.035Z"
+    },
+    {
+      "id": "act-1795524740055-5itaj",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:20.055Z"
+    },
+    {
+      "id": "act-1795524721473-mhrse",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:52:01.473Z"
+    },
+    {
+      "id": "act-1795524708830-4uxsv",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:51:48.830Z"
+    },
+    {
+      "id": "act-1795524691939-3k3vk",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:51:31.939Z"
+    },
+    {
+      "id": "act-1795524546738-iv4ip",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:49:06.738Z"
+    },
+    {
+      "id": "act-1795524398173-p2do3",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — Spacious 3 Bed Solar Family Home in Evaton West",
+      "details": "Evaton West · Residential · R 950 000 · Available",
+      "targetListingId": "list-1795524398173",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:46:38.173Z"
+    },
+    {
+      "id": "act-1795524393525-n04si",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:46:33.525Z"
+    },
+    {
+      "id": "act-1795524310960-99om3",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — Spacious 3 Bed Solar Family Home in Evaton West",
+      "details": "Evaton West · R 950 000",
+      "targetListingId": "list-1795524223219",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:45:10.960Z"
+    },
+    {
+      "id": "act-1795524309866-zdimq",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:45:09.866Z"
+    },
+    {
+      "id": "act-1795524223219-1synn",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — Spacious 3 Bed Solar Family Home in Evaton West",
+      "details": "Evaton West · Residential · R 950 000 · Available",
+      "targetListingId": "list-1795524223219",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:43:43.219Z"
+    },
+    {
+      "id": "act-1795524211717-yebrf",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:43:31.717Z"
+    },
+    {
+      "id": "act-1795524169701-kc67p",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:42:49.701Z"
+    },
+    {
+      "id": "act-1795524093171-zyjrk",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:41:33.171Z"
+    },
+    {
+      "id": "act-1795523995718-1ktwx",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-24T12:39:55.718Z"
+    },
+    {
+      "id": "act-1795444124258-ph0ng",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — Mandate Smoke House",
+      "details": "Sebokeng · R 850 000",
+      "targetListingId": "list-1795443711990",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:28:44.258Z"
+    },
+    {
+      "id": "act-1795444123588-d3ffr",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:28:43.588Z"
+    },
+    {
+      "id": "act-1795444071741-rv0jw",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_updated",
+      "summary": "Updated MSP-422 (Mandate Smoke House)",
+      "details": "Removed 1 mandate attachment (1 total)",
+      "targetListingId": "list-1795443711990",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:27:51.741Z"
+    },
+    {
+      "id": "act-1795444068766-unts9",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-23T14:27:48.766Z"
+    },
+    {
+      "id": "act-1795444068750-tm3b7",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-23T14:27:48.750Z"
+    },
+    {
+      "id": "act-1795444068743-rk4lu",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:27:48.743Z"
+    },
+    {
+      "id": "act-1795444068599-ab2hm",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:27:48.599Z"
+    },
+    {
+      "id": "act-1795443930474-gn81t",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-23T14:25:30.474Z"
+    },
+    {
+      "id": "act-1795443930457-s1hth",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-23T14:25:30.457Z"
+    },
+    {
+      "id": "act-1795443930449-7g7kp",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:25:30.449Z"
+    },
+    {
+      "id": "act-1795443930296-ogj67",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:25:30.296Z"
+    },
+    {
+      "id": "act-1795443904183-r3u5w",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-23T14:25:04.183Z"
+    },
+    {
+      "id": "act-1795443904168-x3yiz",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-23T14:25:04.168Z"
+    },
+    {
+      "id": "act-1795443904161-9xpgc",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:25:04.161Z"
+    },
+    {
+      "id": "act-1795443904016-xy8xz",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:25:04.016Z"
+    },
+    {
+      "id": "act-1795443858916-ro5yq",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:24:18.916Z"
+    },
+    {
+      "id": "act-1795443741470-rod00",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:22:21.470Z"
+    },
+    {
+      "id": "act-1795443711994-1jkq1",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — Mandate Smoke House",
+      "details": "Sebokeng · Residential · R 850 000 · Available",
+      "targetListingId": "list-1795443711990",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:21:51.994Z"
+    },
+    {
+      "id": "act-1795443710363-v07q3",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "attachments_uploaded",
+      "summary": "Uploaded 1 mandate attachment",
+      "details": "msp-test-disclosure.txt",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:21:50.363Z"
+    },
+    {
+      "id": "act-1795443710355-6c9d7",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "attachments_uploaded",
+      "summary": "Uploaded 1 mandate attachment",
+      "details": "msp-test-mandate.pdf",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:21:50.355Z"
+    },
+    {
+      "id": "act-1795443710183-jf0tm",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:21:50.183Z"
+    },
+    {
+      "id": "act-1795442466473-c2jqf",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "calendar_event",
+      "summary": "Removed calendar event: Thando Smoke Viewing – Sebokeng",
+      "details": "2026-11-23 at 11:30",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:01:06.473Z"
+    },
+    {
+      "id": "act-1795442466292-rberu",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-23T14:01:06.292Z"
+    },
+    {
+      "id": "act-1795442466284-po3ph",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-23T14:01:06.284Z"
+    },
+    {
+      "id": "act-1795442463424-pydlg",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "calendar_event",
+      "summary": "Scheduled viewing: Thando Smoke Viewing – Sebokeng",
+      "details": "2026-11-23 at 11:30",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:01:03.424Z"
+    },
+    {
+      "id": "act-1795442463087-f0i8z",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T14:01:03.087Z"
+    },
+    {
+      "id": "act-1795410879142-08r6p",
+      "actorAgentId": "agent-28",
+      "actorName": "Thando Melato",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-28",
+      "createdAt": "2026-11-23T05:14:39.142Z"
+    },
+    {
+      "id": "act-1795365767516-6noxg",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — Manual Persistence Smoke Test Home",
+      "details": "Vanderbijlpark · R 1 950 000",
+      "targetListingId": "list-1795365718559",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-22T16:42:47.516Z"
+    },
+    {
+      "id": "act-1795365767422-jjmih",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-22T16:42:47.422Z"
+    },
+    {
+      "id": "act-1795365718564-t5p4o",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — Manual Persistence Smoke Test Home",
+      "details": "Vanderbijlpark · Residential · R 1 950 000 · Available",
+      "targetListingId": "list-1795365718559",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-22T16:41:58.564Z"
+    },
+    {
+      "id": "act-1795365718292-omzuh",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-22T16:41:58.292Z"
+    },
+    {
+      "id": "act-1795365685220-wn39i",
+      "actorAgentId": "agent-05",
+      "actorName": "Mpho Mphapang",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-05",
+      "createdAt": "2026-11-22T16:41:25.220Z"
+    },
+    {
+      "id": "act-1795349635176-xltw9",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-22T12:13:55.176Z"
+    },
+    {
+      "id": "act-1795349590935-kq440",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-22T12:13:10.935Z"
+    },
+    {
+      "id": "act-1795349544637-frlvc",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-22T12:12:24.637Z"
+    },
+    {
+      "id": "act-1795238607192-bkqcg",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_deleted",
+      "summary": "Removed listing MSP-422 — 42 Live Sync Terrace (Updated)",
+      "details": "Bloemfontein Central · R 1 395 000",
+      "targetListingId": "list-1795238433225",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:23:27.192Z"
+    },
+    {
+      "id": "act-1795238606723-vjt4p",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "inquiry_deleted",
+      "summary": "Removed client inquiry from Naledi Mokoena",
+      "details": "MSP-422 · 42 Live Sync Terrace (Updated)",
+      "targetListingId": "list-1795238433225",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:23:26.723Z"
+    },
+    {
+      "id": "act-1795238604282-5o32o",
+      "actorAgentId": "public-client",
+      "actorName": "Naledi Mokoena",
+      "actorRole": "Website Client",
+      "action": "inquiry_logged",
+      "summary": "New website inquiry from Naledi Mokoena for MSP-422",
+      "details": "42 Live Sync Terrace (Updated) · Phone: 072 555 0199",
+      "targetListingId": "list-1795238433225",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:23:24.282Z"
+    },
+    {
+      "id": "act-1795238601276-gzh4f",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-21T05:23:21.276Z"
+    },
+    {
+      "id": "act-1795238552948-t3n4r",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "listing_updated",
+      "summary": "Updated MSP-422 (42 Live Sync Terrace (Updated))",
+      "details": "Title changed to \"42 Live Sync Terrace (Updated)\" · Asking price changed from R 1 450 000 to R 1 395 000 · Status changed from Available to Under Offer",
+      "targetListingId": "list-1795238433225",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:22:32.948Z"
+    },
+    {
+      "id": "act-1795238552362-mb13l",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-21T05:22:32.362Z"
+    },
+    {
+      "id": "act-1795238433231-mw41o",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "listing_created",
+      "summary": "Added new listing MSP-422 — 42 Live Sync Terrace",
+      "details": "Bloemfontein Central · Residential · R 1 450 000 · Available",
+      "targetListingId": "list-1795238433225",
+      "targetListingRef": "MSP-422",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:20:33.231Z"
+    },
+    {
+      "id": "act-1795238432929-u2eez",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-21T05:20:32.929Z"
+    },
+    {
+      "id": "act-1795195652220-h12qf",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-20T17:27:32.220Z"
+    },
+    {
+      "id": "act-1795194268046-ceba6",
+      "actorAgentId": "agent-03",
+      "actorName": "Samuel Mohlala",
+      "actorRole": "Commercial & Estate Specialist",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-03",
+      "createdAt": "2026-11-20T17:04:28.046Z"
+    },
+    {
+      "id": "act-1795194267565-as4hz",
+      "actorAgentId": "agent-02",
+      "actorName": "Grace Melato",
+      "actorRole": "Senior Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-02",
+      "createdAt": "2026-11-20T17:04:27.565Z"
+    },
+    {
+      "id": "act-1795194267149-xcyv4",
+      "actorAgentId": "agent-01",
+      "actorName": "Tom Melato",
+      "actorRole": "Principal Broker",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-01",
+      "createdAt": "2026-11-20T17:04:27.149Z"
+    },
+    {
+      "id": "act-1795194260495-ljyhn",
+      "actorAgentId": "agent-04",
+      "actorName": "Thandeka Mkhwanazi",
+      "actorRole": "Admin",
+      "action": "login",
+      "summary": "Signed in to the Full Access portal",
+      "targetAgentId": "agent-04",
+      "createdAt": "2026-11-20T17:04:20.495Z"
+    },
+    {
+      "id": "act-1795194259344-bjr94",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "inquiry_logged",
+      "summary": "Logged +1 inquiry on MSP-420 (Vacant Stand for Sale – Miami Sands (Near Upcoming Shopping Centre))",
+      "details": "Total inquiries now 1",
+      "targetListingId": "list-120",
+      "targetListingRef": "MSP-420",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-20T17:04:19.344Z"
+    },
+    {
+      "id": "act-1795194259208-s5n9n",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-20T17:04:19.208Z"
+    },
+    {
+      "id": "act-1795194194982-j65rh",
+      "actorAgentId": "agent-13",
+      "actorName": "Sipho Rapopo",
+      "actorRole": "Property Advisor",
+      "action": "login",
+      "summary": "Signed in to the Property Advisor portal",
+      "targetAgentId": "agent-13",
+      "createdAt": "2026-11-20T17:03:14.982Z"
+    }
+  ]
+}

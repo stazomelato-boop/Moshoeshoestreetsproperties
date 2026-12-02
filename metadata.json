@@ -1,0 +1,6 @@
+{
+  "name": "Mohoeshoe Street Properties",
+  "description": "Private brokerage operations portal for managing property listings, agent revenue metrics, commission payouts, and automated milestone notifications.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

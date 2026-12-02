@@ -1,0 +1,982 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ── Global Primitives ────────────────────────────────────────────────────
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'stazomelato@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isDateStr(v) {
+      return v is string && v.size() >= 10 && v.size() <= 20 && v.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    function isTimeStr(v) {
+      return v is string && v.size() == 5 && v.matches('^\\d{2}:\\d{2}$');
+    }
+
+    function isAgencyDoc(data) {
+      return data.agencyId == 'moshoeshoe-street' && data.visibility == 'public';
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isValidTriggerType(t) {
+      return t in [
+        'AGENT_VOLUME_TARGET',
+        'AGENT_SALES_COUNT',
+        'FAST_CLOSE',
+        'TEAM_PERIOD_TARGET',
+        'SINGLE_DEAL_THRESHOLD'
+      ];
+    }
+
+    // ── Entity Validation Blueprints ─────────────────────────────────────────
+
+    function isValidUserPublic(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role in ['member', 'admin'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWorkspaceSetting(data) {
+      return data.keys().hasAll([
+          'agencyId', 'visibility', 'initialized', 'scheduleEnabled',
+          'scheduleDayOfWeek', 'scheduleNextReleaseDate', 'updatedByUid',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'agencyId', 'visibility', 'initialized', 'scheduleEnabled',
+          'scheduleDayOfWeek', 'scheduleNextReleaseDate', 'scheduleLastReleasedAt',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isAgencyDoc(data) &&
+        data.initialized is bool &&
+        data.scheduleEnabled is bool &&
+        data.scheduleDayOfWeek is int && data.scheduleDayOfWeek >= 0 && data.scheduleDayOfWeek <= 6 &&
+        isDateStr(data.scheduleNextReleaseDate) &&
+        isOptionalString(data, 'scheduleLastReleasedAt', 40) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPeriod(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'label', 'rangeLabel',
+          'teamTargetVolume', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'label', 'rangeLabel',
+          'teamTargetVolume', 'isCurrent', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.label is string && data.label.size() >= 1 && data.label.size() <= 60 &&
+        data.rangeLabel is string && data.rangeLabel.size() >= 1 && data.rangeLabel.size() <= 80 &&
+        data.teamTargetVolume is number && data.teamTargetVolume > 0 &&
+        (!('isCurrent' in data) || data.isCurrent is bool) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAgent(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'name', 'role', 'email', 'phone',
+          'commissionRatePct', 'agencySplitPct', 'periodTargetVolume',
+          'active', 'joinedAt', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'name', 'role', 'email', 'phone',
+          'ffcNumber', 'commissionRatePct', 'agencySplitPct', 'periodTargetVolume',
+          'active', 'joinedAt', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role is string && data.role.size() >= 1 && data.role.size() <= 100 &&
+        data.email is string && data.email.size() <= 180 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        isOptionalString(data, 'ffcNumber', 64) &&
+        data.commissionRatePct is number && data.commissionRatePct >= 0 && data.commissionRatePct <= 20 &&
+        data.agencySplitPct is number && data.agencySplitPct >= 0 && data.agencySplitPct <= 100 &&
+        data.periodTargetVolume is number && data.periodTargetVolume >= 0 &&
+        data.active is bool &&
+        isDateStr(data.joinedAt) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAgentContact(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'name', 'role', 'phone', 'email',
+          'active', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'name', 'role', 'phone', 'email',
+          'active', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role is string && data.role.size() >= 1 && data.role.size() <= 100 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.email is string && data.email.size() <= 180 &&
+        data.active is bool &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPhotosList(data) {
+      return !('photos' in data) || (
+        data.photos is list &&
+        data.photos.size() >= 1 &&
+        data.photos.size() <= 20 &&
+        data.photos[0] is string &&
+        data.photos[0].size() >= 1 &&
+        data.photos[0].size() <= 500
+      );
+    }
+
+    function isOptionalDate(data, field) {
+      return !(field in data) || isDateStr(data[field]);
+    }
+
+    function isOptionalNonNegNum(data, field, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= 0 && data[field] <= maxVal);
+    }
+
+    function isOptionalBool(data, field) {
+      return !(field in data) || data[field] is bool;
+    }
+
+    function isOptionalBoundedList(data, field, maxItems) {
+      return !(field in data) || (data[field] is list && data[field].size() <= maxItems);
+    }
+
+    function isValidPropertyProfile(data) {
+      return !('propertyProfile' in data) || (
+        data.propertyProfile is map &&
+        data.propertyProfile.keys().hasOnly([
+          'mandateType', 'branch', 'propertySubType', 'ownershipType',
+          'erfSize', 'erfSizeUnit', 'floorSize', 'floorSizeUnit',
+          'portion', 'zoning', 'development', 'city', 'country',
+          'postalCode', 'occupationDate', 'onMarketSince',
+          'monthlyRatesAndTaxes', 'monthlyLevies', 'specialLevies',
+          'showReducedBanner', 'priceOnApplication', 'onAuction', 'noTransferDuty',
+          'furnished', 'petsAllowed', 'internetAccess',
+          'borehole', 'backupBatteryInverter', 'gasGeyser',
+          'solarGeyser', 'solarPanels', 'waterTanks',
+          'generator', 'pricePerParkingBay', 'backupWaterSupply',
+          'nearbyPublicTransport', 'wheelchairAccessible',
+          'rooms', 'externalFeatures', 'generalFeatures',
+          'impressions', 'syndication'
+        ]) &&
+        isOptionalString(data.propertyProfile, 'mandateType', 40) &&
+        isOptionalString(data.propertyProfile, 'branch', 60) &&
+        isOptionalString(data.propertyProfile, 'propertySubType', 60) &&
+        isOptionalString(data.propertyProfile, 'ownershipType', 40) &&
+        isOptionalNonNegNum(data.propertyProfile, 'erfSize', 10000000) &&
+        isOptionalString(data.propertyProfile, 'erfSizeUnit', 8) &&
+        isOptionalNonNegNum(data.propertyProfile, 'floorSize', 1000000) &&
+        isOptionalString(data.propertyProfile, 'floorSizeUnit', 8) &&
+        isOptionalString(data.propertyProfile, 'portion', 60) &&
+        isOptionalString(data.propertyProfile, 'zoning', 60) &&
+        isOptionalString(data.propertyProfile, 'development', 100) &&
+        isOptionalString(data.propertyProfile, 'city', 80) &&
+        isOptionalString(data.propertyProfile, 'country', 60) &&
+        isOptionalString(data.propertyProfile, 'postalCode', 16) &&
+        isOptionalDate(data.propertyProfile, 'occupationDate') &&
+        isOptionalDate(data.propertyProfile, 'onMarketSince') &&
+        isOptionalNonNegNum(data.propertyProfile, 'monthlyRatesAndTaxes', 10000000) &&
+        isOptionalNonNegNum(data.propertyProfile, 'monthlyLevies', 10000000) &&
+        isOptionalNonNegNum(data.propertyProfile, 'specialLevies', 10000000) &&
+        isOptionalBool(data.propertyProfile, 'showReducedBanner') &&
+        isOptionalBool(data.propertyProfile, 'priceOnApplication') &&
+        isOptionalBool(data.propertyProfile, 'onAuction') &&
+        isOptionalBool(data.propertyProfile, 'noTransferDuty') &&
+        isOptionalString(data.propertyProfile, 'furnished', 30) &&
+        isOptionalString(data.propertyProfile, 'petsAllowed', 30) &&
+        isOptionalBoundedList(data.propertyProfile, 'internetAccess', 10) &&
+        isOptionalBool(data.propertyProfile, 'borehole') &&
+        isOptionalBool(data.propertyProfile, 'backupBatteryInverter') &&
+        isOptionalBool(data.propertyProfile, 'gasGeyser') &&
+        isOptionalBool(data.propertyProfile, 'solarGeyser') &&
+        isOptionalBool(data.propertyProfile, 'solarPanels') &&
+        isOptionalBool(data.propertyProfile, 'waterTanks') &&
+        isOptionalString(data.propertyProfile, 'generator', 60) &&
+        isOptionalNonNegNum(data.propertyProfile, 'pricePerParkingBay', 1000000) &&
+        isOptionalString(data.propertyProfile, 'backupWaterSupply', 60) &&
+        isOptionalBoundedList(data.propertyProfile, 'nearbyPublicTransport', 10) &&
+        isOptionalString(data.propertyProfile, 'wheelchairAccessible', 20) &&
+        isOptionalBoundedList(data.propertyProfile, 'rooms', 25) &&
+        isOptionalBoundedList(data.propertyProfile, 'externalFeatures', 20) &&
+        isOptionalBoundedList(data.propertyProfile, 'generalFeatures', 20) &&
+        (!('impressions' in data.propertyProfile) || (
+          data.propertyProfile.impressions is map &&
+          data.propertyProfile.impressions.keys().hasOnly(['kitchens', 'bathrooms', 'gardens', 'improvement'])
+        )) &&
+        (!('syndication' in data.propertyProfile) || (
+          data.propertyProfile.syndication is map &&
+          data.propertyProfile.syndication.keys().hasOnly(['portals', 'property24Ref', 'privatePropertyRef']) &&
+          isOptionalBoundedList(data.propertyProfile.syndication, 'portals', 10)
+        ))
+      );
+    }
+
+    function isValidStatusDates(data) {
+      return !('statusDates' in data) || (
+        data.statusDates is map &&
+        data.statusDates.keys().hasOnly([
+          'soldDate', 'soldPendingDate', 'withdrawnDate',
+          'offMarketDate', 'mandateWithdrawnDate', 'mandateCancelledDate'
+        ]) &&
+        isOptionalDate(data.statusDates, 'soldDate') &&
+        isOptionalDate(data.statusDates, 'soldPendingDate') &&
+        isOptionalDate(data.statusDates, 'withdrawnDate') &&
+        isOptionalDate(data.statusDates, 'offMarketDate') &&
+        isOptionalDate(data.statusDates, 'mandateWithdrawnDate') &&
+        isOptionalDate(data.statusDates, 'mandateCancelledDate')
+      );
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'referenceCode', 'title', 'address',
+          'suburb', 'propertyType', 'askingPrice', 'status', 'agentId',
+          'daysOnMarket', 'inquiries', 'viewings', 'imageUrl', 'listedDate',
+          'periodId', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'referenceCode', 'title', 'address',
+          'suburb', 'province', 'erfNumber', 'propertyType', 'askingPrice',
+          'status', 'statusDates', 'agentId', 'daysOnMarket', 'inquiries', 'viewings',
+          'imageUrl', 'photos', 'description', 'attachmentUrl', 'propertyProfile',
+          'listedDate', 'periodId', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.referenceCode is string && data.referenceCode.size() >= 2 && data.referenceCode.size() <= 32 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.address is string && data.address.size() >= 1 && data.address.size() <= 200 &&
+        data.suburb is string && data.suburb.size() >= 1 && data.suburb.size() <= 120 &&
+        isOptionalString(data, 'province', 60) &&
+        isOptionalString(data, 'erfNumber', 80) &&
+        data.propertyType in ['Residential', 'Townhouse', 'Commercial', 'Estate', 'Vacant Land'] &&
+        data.askingPrice is number && data.askingPrice > 0 &&
+        data.status in ['Available', 'Under Offer', 'Sold (Pending)', 'Sold', 'Withdrawn', 'Mandate Cancelled', 'Mandate Withdrawn', 'Off-Market'] &&
+        isValidStatusDates(data) &&
+        isValidId(data.agentId) &&
+        data.daysOnMarket is number && data.daysOnMarket >= 0 &&
+        data.inquiries is number && data.inquiries >= 0 &&
+        data.viewings is number && data.viewings >= 0 &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 500 &&
+        isValidPhotosList(data) &&
+        isOptionalString(data, 'description', 2500) &&
+        isOptionalString(data, 'attachmentUrl', 500) &&
+        isValidPropertyProfile(data) &&
+        isDateStr(data.listedDate) &&
+        isValidId(data.periodId) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidListingMandate(data) {
+      return data.keys().hasAll([
+          'id', 'listingId', 'agentId', 'agencyId', 'visibility',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'listingId', 'agentId', 'agencyId', 'visibility',
+          'mandateSignedDate', 'mandateExpiryDate', 'source', 'mandateAgreement',
+          'soleMandateStartDate', 'soleMandateEndDate', 'contacts', 'coListingAgentIds',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.listingId) &&
+        data.id == data.listingId &&
+        isValidId(data.agentId) &&
+        isAgencyDoc(data) &&
+        isOptionalDate(data, 'mandateSignedDate') &&
+        isOptionalDate(data, 'mandateExpiryDate') &&
+        isOptionalString(data, 'source', 60) &&
+        (!('mandateAgreement' in data) || data.mandateAgreement in ['Sole', 'Open', 'Dual', 'Joint', 'Exclusive']) &&
+        isOptionalDate(data, 'soleMandateStartDate') &&
+        isOptionalDate(data, 'soleMandateEndDate') &&
+        isOptionalBoundedList(data, 'contacts', 10) &&
+        isOptionalBoundedList(data, 'coListingAgentIds', 5) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidListingPhoto(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'mimeType', 'dataUrl', 'uploadedByUid', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'mimeType', 'dataUrl', 'uploadedByUid', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.mimeType in ['image/jpeg', 'image/png', 'image/webp'] &&
+        data.dataUrl is string && data.dataUrl.size() >= 20 && data.dataUrl.size() <= 650000 &&
+        isValidId(data.uploadedByUid) && data.uploadedByUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidListingAttachment(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'listingId', 'agentId', 'name',
+          'mimeType', 'sizeBytes', 'dataUrl', 'uploadedAt', 'uploadedByUid', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'listingId', 'agentId', 'name',
+          'mimeType', 'sizeBytes', 'dataUrl', 'uploadedAt', 'uploadedByUid', 'createdAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        isValidId(data.listingId) &&
+        isValidId(data.agentId) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.mimeType in [
+          'application/pdf',
+          'image/jpeg',
+          'image/png',
+          'image/webp',
+          'application/msword',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+          'application/vnd.ms-excel',
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'text/plain'
+        ] &&
+        data.sizeBytes is number && data.sizeBytes >= 0 && data.sizeBytes <= 8388608 &&
+        data.dataUrl is string && data.dataUrl.size() >= 10 && data.dataUrl.size() <= 650000 &&
+        data.uploadedAt is string && data.uploadedAt.size() >= 1 && data.uploadedAt.size() <= 40 &&
+        isValidId(data.uploadedByUid) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidClientInquiry(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'listingId', 'listingRef', 'listingTitle',
+          'agentId', 'agentName', 'clientName', 'clientPhone', 'message', 'status',
+          'submittedAt', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'listingId', 'listingRef', 'listingTitle',
+          'agentId', 'agentName', 'clientName', 'clientPhone', 'clientEmail',
+          'message', 'status', 'submittedAt', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        isValidId(data.listingId) &&
+        data.listingRef is string && data.listingRef.size() >= 2 && data.listingRef.size() <= 32 &&
+        data.listingTitle is string && data.listingTitle.size() >= 1 && data.listingTitle.size() <= 200 &&
+        isValidId(data.agentId) &&
+        data.agentName is string && data.agentName.size() >= 1 && data.agentName.size() <= 120 &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.clientPhone is string && data.clientPhone.size() >= 5 && data.clientPhone.size() <= 40 &&
+        isOptionalString(data, 'clientEmail', 180) &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1500 &&
+        data.status in ['New', 'Contacted', 'Closed'] &&
+        data.submittedAt is string && data.submittedAt.size() >= 10 && data.submittedAt.size() <= 40 &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSale(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'listingId', 'listingTitle', 'agentId',
+          'agentName', 'salePrice', 'commissionRatePct', 'agencySplitPct',
+          'grossCommission', 'agencyFee', 'agentPayout', 'saleDate', 'periodId',
+          'daysToSell', 'payoutStatus', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'listingId', 'listingTitle', 'agentId',
+          'agentName', 'salePrice', 'commissionRatePct', 'agencySplitPct',
+          'grossCommission', 'agencyFee', 'agentPayout', 'saleDate', 'periodId',
+          'daysToSell', 'payoutStatus', 'payoutRef', 'paidAt', 'notes',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        isValidId(data.listingId) &&
+        data.listingTitle is string && data.listingTitle.size() >= 1 && data.listingTitle.size() <= 200 &&
+        isValidId(data.agentId) &&
+        data.agentName is string && data.agentName.size() >= 1 && data.agentName.size() <= 120 &&
+        data.salePrice is number && data.salePrice > 0 &&
+        data.commissionRatePct is number && data.commissionRatePct > 0 && data.commissionRatePct <= 25 &&
+        data.agencySplitPct is number && data.agencySplitPct >= 0 && data.agencySplitPct <= 100 &&
+        data.grossCommission is number && data.grossCommission >= 0 &&
+        data.agencyFee is number && data.agencyFee >= 0 &&
+        data.agentPayout is number && data.agentPayout >= 0 &&
+        isDateStr(data.saleDate) &&
+        isValidId(data.periodId) &&
+        data.daysToSell is number && data.daysToSell >= 1 &&
+        data.payoutStatus in ['Pending', 'Approved', 'Paid'] &&
+        isOptionalString(data, 'payoutRef', 80) &&
+        isOptionalString(data, 'paidAt', 20) &&
+        isOptionalString(data, 'notes', 1000) &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMilestoneRule(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'title', 'description', 'triggerType',
+          'threshold', 'incentiveNote', 'enabled', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'title', 'description', 'triggerType',
+          'threshold', 'incentiveNote', 'enabled', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 150 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 500 &&
+        isValidTriggerType(data.triggerType) &&
+        data.threshold is number && data.threshold > 0 &&
+        data.incentiveNote is string && data.incentiveNote.size() <= 200 &&
+        data.enabled is bool &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'ruleId', 'ruleTitle', 'triggerType',
+          'periodId', 'message', 'incentiveNote', 'achievedAt', 'read',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'ruleId', 'ruleTitle', 'triggerType',
+          'periodId', 'agentId', 'agentName', 'listingId', 'saleId',
+          'message', 'incentiveNote', 'achievedAt', 'read',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        isValidId(data.ruleId) &&
+        data.ruleTitle is string && data.ruleTitle.size() >= 1 && data.ruleTitle.size() <= 150 &&
+        (isValidTriggerType(data.triggerType) || data.triggerType == 'MANDATE_EXPIRY') &&
+        isValidId(data.periodId) &&
+        isOptionalString(data, 'agentId', 128) &&
+        isOptionalString(data, 'agentName', 120) &&
+        isOptionalString(data, 'listingId', 128) &&
+        isOptionalString(data, 'saleId', 128) &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 500 &&
+        data.incentiveNote is string && data.incentiveNote.size() <= 200 &&
+        data.achievedAt is string && data.achievedAt.size() >= 10 && data.achievedAt.size() <= 40 &&
+        data.read is bool &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidWeeklySummary(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'periodId', 'agentId', 'agentName',
+          'weekEnding', 'weekLabel', 'entries', 'publishedAt', 'source',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'periodId', 'agentId', 'agentName',
+          'weekEnding', 'weekLabel', 'entries', 'notes', 'publishedAt', 'source',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        isValidId(data.periodId) &&
+        isValidId(data.agentId) &&
+        data.agentName is string && data.agentName.size() >= 1 && data.agentName.size() <= 120 &&
+        isDateStr(data.weekEnding) &&
+        data.weekLabel is string && data.weekLabel.size() >= 1 && data.weekLabel.size() <= 80 &&
+        data.entries is list && data.entries.size() >= 1 && data.entries.size() <= 50 && data.entries[0] is map &&
+        isOptionalString(data, 'notes', 1000) &&
+        data.publishedAt is string && data.publishedAt.size() >= 10 && data.publishedAt.size() <= 40 &&
+        data.source in ['manual', 'scheduled'] &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCalendarEvent(data) {
+      return data.keys().hasAll([
+          'id', 'agencyId', 'visibility', 'title', 'date', 'time', 'type',
+          'completed', 'eventCreatedAt', 'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'agencyId', 'visibility', 'title', 'date', 'time', 'type',
+          'listingId', 'agentId', 'notes', 'completed', 'eventCreatedAt',
+          'updatedByUid', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isAgencyDoc(data) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        isDateStr(data.date) &&
+        isTimeStr(data.time) &&
+        data.type in ['Viewing', 'Valuation', 'Handover', 'Reminder'] &&
+        isOptionalString(data, 'listingId', 128) &&
+        isOptionalString(data, 'agentId', 128) &&
+        isOptionalString(data, 'notes', 1000) &&
+        data.completed is bool &&
+        data.eventCreatedAt is string && data.eventCreatedAt.size() >= 10 && data.eventCreatedAt.size() <= 40 &&
+        isValidId(data.updatedByUid) && data.updatedByUid == request.auth.uid &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ── Connection Validation Health Check ───────────────────────────────────
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+
+    // ── Users & PII Isolation ────────────────────────────────────────────────
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserPublic(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (incoming().role == 'member' || isAdmin());
+      allow update: if isVerifiedUser() &&
+        isValidId(userId) &&
+        isValidUserPublic(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            isOwner(userId) &&
+            incoming().role == existing().role &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          )
+        );
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'profile' && (isOwner(userId) || isAdmin());
+        allow create: if isVerifiedUser() &&
+          isValidId(userId) &&
+          docId == 'profile' &&
+          isOwner(userId) &&
+          isValidUserPrivate(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isVerifiedUser() &&
+          isValidId(userId) &&
+          docId == 'profile' &&
+          isValidUserPrivate(incoming(), userId) &&
+          incoming().uid == existing().uid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            isAdmin() || (
+              isOwner(userId) &&
+              incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt'])
+            )
+          );
+      }
+    }
+
+    // ── Workspace Settings (Public Read for Seed Status) ─────────────────────
+    match /settings/{settingId} {
+      allow get: if settingId == 'workspace' && (resource == null || isAgencyDoc(existing()));
+      allow create: if isVerifiedUser() &&
+        settingId == 'workspace' &&
+        isValidWorkspaceSetting(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        settingId == 'workspace' &&
+        isValidWorkspaceSetting(incoming()) &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'initialized', 'scheduleEnabled', 'scheduleDayOfWeek',
+            'scheduleNextReleaseDate', 'scheduleLastReleasedAt',
+            'updatedByUid', 'updatedAt'
+          ])
+        );
+    }
+
+    // ── PUBLIC CLIENT CATALOG COLLECTIONS ────────────────────────────────────
+
+    // Public Listing Agent Contact Cards (No Commissions, Splits, or Passwords)
+    match /agent_contacts/{agentId} {
+      allow get: if isValidId(agentId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(agentId) &&
+        isValidAgentContact(incoming()) &&
+        incoming().id == agentId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(agentId) &&
+        isValidAgentContact(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'role', 'phone', 'email', 'active', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isAdmin() && isValidId(agentId);
+    }
+
+    // Publicly Browsable Property Listings
+    match /listings/{listingId} {
+      allow get: if isValidId(listingId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(listingId) &&
+        isValidListing(incoming()) &&
+        incoming().id == listingId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/agents/$(incoming().agentId));
+      allow update: if isVerifiedUser() &&
+        isValidId(listingId) &&
+        isValidListing(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'inquiries', 'viewings', 'daysOnMarket', 'updatedByUid', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'statusDates', 'daysOnMarket', 'updatedByUid', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'address', 'suburb', 'province', 'erfNumber', 'propertyType',
+            'askingPrice', 'status', 'statusDates', 'agentId', 'daysOnMarket', 'inquiries',
+            'viewings', 'imageUrl', 'photos', 'description', 'attachmentUrl',
+            'propertyProfile', 'periodId', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isValidId(listingId) && isAgencyDoc(existing()) && (
+        isAdmin() || (isVerifiedUser() && existing().status != 'Sold')
+      );
+    }
+
+    // Publicly Viewable Uploaded House Photos
+    match /listing_photos/{photoId} {
+      allow get: if isValidId(photoId) && (resource == null || isAgencyDoc(existing()));
+      allow create: if isVerifiedUser() &&
+        isValidId(photoId) &&
+        isValidListingPhoto(incoming()) &&
+        incoming().id == photoId &&
+        incoming().createdAt == request.time;
+      allow delete: if isAdmin() && isValidId(photoId);
+    }
+
+    // ── PRIVATE INTERNAL BROKERAGE COLLECTIONS (Verified Staff Only) ─────────
+
+    // Reporting Periods & Team Targets
+    match /periods/{periodId} {
+      allow get: if isVerifiedUser() && isValidId(periodId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(periodId) &&
+        isValidPeriod(incoming()) &&
+        incoming().id == periodId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(periodId) &&
+        isValidPeriod(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'label', 'rangeLabel', 'teamTargetVolume', 'isCurrent', 'updatedByUid', 'updatedAt'
+          ])
+        );
+    }
+
+    // Private Agent Roster (Commission Rates, Splits, Targets)
+    match /agents/{agentId} {
+      allow get: if isVerifiedUser() && isValidId(agentId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(agentId) &&
+        isValidAgent(incoming()) &&
+        incoming().id == agentId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(agentId) &&
+        isValidAgent(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'role', 'email', 'phone', 'ffcNumber',
+            'commissionRatePct', 'agencySplitPct', 'periodTargetVolume',
+            'active', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isAdmin() && isValidId(agentId);
+    }
+
+    // Private Client Inquiries Inbox (Staff Only)
+    match /client_inquiries/{inquiryId} {
+      allow get: if isVerifiedUser() && isValidId(inquiryId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(inquiryId) &&
+        isValidClientInquiry(incoming()) &&
+        incoming().id == inquiryId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(inquiryId) &&
+        isValidClientInquiry(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().listingId == existing().listingId &&
+        incoming().agentId == existing().agentId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'updatedByUid', 'updatedAt'
+          ])
+        );
+    }
+
+    // Sales & Commission Payouts
+    match /sales/{saleId} {
+      allow get: if isVerifiedUser() && isValidId(saleId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(saleId) &&
+        isValidSale(incoming()) &&
+        incoming().id == saleId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/listings/$(incoming().listingId)) &&
+        exists(/databases/$(database)/documents/agents/$(incoming().agentId));
+      allow update: if isVerifiedUser() &&
+        isValidId(saleId) &&
+        isValidSale(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().listingId == existing().listingId &&
+        incoming().agentId == existing().agentId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() || (
+            existing().payoutStatus != 'Paid' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'payoutStatus', 'payoutRef', 'paidAt', 'updatedByUid', 'updatedAt'
+            ])
+          )
+        );
+    }
+
+    // Milestone Rules
+    match /milestone_rules/{ruleId} {
+      allow get: if isVerifiedUser() && isValidId(ruleId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(ruleId) &&
+        isValidMilestoneRule(incoming()) &&
+        incoming().id == ruleId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(ruleId) &&
+        isValidMilestoneRule(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'description', 'threshold', 'incentiveNote', 'enabled', 'updatedByUid', 'updatedAt'
+          ])
+        );
+    }
+
+    // Milestone Notifications
+    match /notifications/{notificationId} {
+      allow get: if isVerifiedUser() && isValidId(notificationId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().id == notificationId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isValidNotification(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'read', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() &&
+        isValidId(notificationId) &&
+        isAgencyDoc(existing()) &&
+        existing().triggerType == 'MANDATE_EXPIRY';
+    }
+
+    // Weekly Summaries
+    match /weekly_summaries/{summaryId} {
+      allow get: if isVerifiedUser() && isValidId(summaryId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(summaryId) &&
+        isValidWeeklySummary(incoming()) &&
+        incoming().id == summaryId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/agents/$(incoming().agentId));
+    }
+
+    // Calendar Events
+    match /calendar_events/{eventId} {
+      allow get: if isVerifiedUser() && isValidId(eventId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(eventId) &&
+        isValidCalendarEvent(incoming()) &&
+        incoming().id == eventId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(eventId) &&
+        isValidCalendarEvent(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'title', 'date', 'time', 'type', 'notes', 'completed', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(eventId) && isAgencyDoc(existing());
+    }
+
+    // Private Listing Mandate Attachments (Staff Only)
+    match /listing_attachments/{attachmentId} {
+      allow get: if isVerifiedUser() && isValidId(attachmentId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(attachmentId) &&
+        isValidListingAttachment(incoming()) &&
+        incoming().id == attachmentId &&
+        incoming().uploadedByUid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(attachmentId) &&
+        isValidListingAttachment(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().uploadedByUid == existing().uploadedByUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['listingId', 'agentId']);
+      allow delete: if isVerifiedUser() && isValidId(attachmentId) && isAgencyDoc(existing());
+    }
+
+    // Private Listing Mandate Details & Seller Contacts (Staff Only)
+    match /listing_mandates/{listingId} {
+      allow get: if isVerifiedUser() && isValidId(listingId) && (resource == null || isAgencyDoc(existing()));
+      allow list: if isVerifiedUser() && isAgencyDoc(existing());
+      allow create: if isVerifiedUser() &&
+        isValidId(listingId) &&
+        isValidListingMandate(incoming()) &&
+        incoming().id == listingId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(listingId) &&
+        isValidListingMandate(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().listingId == existing().listingId &&
+        incoming().agencyId == existing().agencyId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          isAdmin() ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'agentId', 'mandateSignedDate', 'mandateExpiryDate', 'source',
+            'mandateAgreement', 'soleMandateStartDate', 'soleMandateEndDate',
+            'contacts', 'coListingAgentIds', 'updatedByUid', 'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedUser() && isValidId(listingId) && isAgencyDoc(existing());
+    }
+  }
+}
